@@ -24,15 +24,14 @@ double SquareRoot(double value) {
     return result;
     }
 
-}  // namespace
+}
 
-// Constructors
 
 QuadraticEquation::QuadraticEquation() : a(1.0), b(0.0), c(0.0) {}
 
 QuadraticEquation::QuadraticEquation(double coeff_a, double coeff_b, double coeff_c)
     : a(1.0), b(coeff_b), c(coeff_c) {
-    SetA(coeff_a);  // If coeff_a == 0.0, 'a' remains 1.0.
+    SetA(coeff_a);
 }
 
 QuadraticEquation::QuadraticEquation(double coeff_a, double coeff_b) : a(1.0), b(coeff_b), c(0.0) {
@@ -42,7 +41,7 @@ QuadraticEquation::QuadraticEquation(double coeff_a, double coeff_b) : a(1.0), b
 QuadraticEquation::QuadraticEquation(const QuadraticEquation& other)
     : a(other.a), b(other.b), c(other.c) {}
 
-// Getters and setters
+
 
 double QuadraticEquation::GetA() const { return a; }
 double QuadraticEquation::GetB() const { return b; }
@@ -59,7 +58,7 @@ bool QuadraticEquation::SetA(double value) {
 void QuadraticEquation::SetB(double value) { b = value; }
 void QuadraticEquation::SetC(double value) { c = value; }
 
-// Methods
+
 
 double QuadraticEquation::GetDiscriminant() const {
     return b * b - 4.0 * a * c;
@@ -78,7 +77,7 @@ double* QuadraticEquation::CalculateRoots(int& roots_count) const {
         double* roots = new double[1];
         roots[0] = -b / (2.0 * a);
         if (roots[0] == 0.0) {
-            roots[0] = 0.0;  // Avoid returning -0.0.
+            roots[0] = 0.0;
         }
         return roots;
     }
@@ -101,7 +100,7 @@ bool QuadraticEquation::ShiftCoefficients(double delta) {
     return true;
 }
 
-// Unary operators
+
 
 QuadraticEquation& QuadraticEquation::operator++() {
     ShiftCoefficients(1.0);
@@ -109,7 +108,7 @@ QuadraticEquation& QuadraticEquation::operator++() {
 }
 
 QuadraticEquation QuadraticEquation::operator++(int) {
-    QuadraticEquation previous(*this);  // Save state before modification.
+    QuadraticEquation previous(*this);  
     ShiftCoefficients(1.0);
     return previous;
 }
@@ -125,13 +124,13 @@ QuadraticEquation QuadraticEquation::operator--(int) {
     return previous;
 }
 
-// Type conversions
+
 
 QuadraticEquation::operator double() const { return GetDiscriminant(); }
 
 QuadraticEquation::operator bool() const { return GetDiscriminant() >= 0.0; }
 
-// Binary operators
+
 
 bool QuadraticEquation::operator==(const QuadraticEquation& other) const {
     return a == other.a && b == other.b && c == other.c;
@@ -141,7 +140,7 @@ bool QuadraticEquation::operator!=(const QuadraticEquation& other) const {
     return !(*this == other);
 }
 
-// Stream output operator
+
 
 std::ostream& operator<<(std::ostream& out, const QuadraticEquation& equation) {
     out << "a = " << equation.a
