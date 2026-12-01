@@ -103,7 +103,7 @@ static void ChangeCoefficients(QuadraticEquation& equation) {
 }
 
 
-// Demonstrates ++ (is_increment = true) and -- (is_increment = false).
+
 void ChangeByOne(QuadraticEquation& equation, bool is_increment) {
     cout << "Operation: 1 - prefix (" << (is_increment ? "++x" : "--x")
          << "), 2 - postfix (" << (is_increment ? "x++" : "x--") << ")"
@@ -137,7 +137,7 @@ void ChangeByOne(QuadraticEquation& equation, bool is_increment) {
 }
 
 
-// Compares the current quadratic equation with another user-defined one.
+
 void CompareWithAnother(const QuadraticEquation& equation) {
     cout << "Enter coefficients for the second equation." << endl;
     double a = ReadCoefficientA();
@@ -203,11 +203,11 @@ int main() {
         } else if (choice == 9) {
             ChangeByOne(equation, false);
         } else if (choice == 10) {
-            double discriminant = equation;   // неявное приведение к double
+            double discriminant = equation;
             cout << "Equation: " << equation << endl;
             cout << "Discriminant (conversion to double): " << discriminant << endl;
         } else if (choice == 11) {
-            bool hasRoots = static_cast<bool>(equation);   // явное приведение к bool
+            bool hasRoots = static_cast<bool>(equation);
             cout << "Equation: " << equation << endl;
             cout << "Conversion to bool: " << (hasRoots ? "true" : "false")
                  << (hasRoots ? " (roots exist)" : " (no roots)") << endl;
